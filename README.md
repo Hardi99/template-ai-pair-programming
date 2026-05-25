@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Pair Programming Template
 
-## Getting Started
+A universal template for AI pair programming with Claude Code. Works with any language or framework.
 
-First, run the development server:
+## What's inside
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+CLAUDE.md                  ← loaded automatically by Claude Code every session
+context/
+  project-overview.md      ← stack, architecture, key directories
+  coding-standard.md       ← conventions + recommended JS/TS tooling
+  ai-interaction.md        ← how Claude should behave with you
+  current-feature.md       ← the feature currently in progress (your shared ticket)
+  lessons-learned.md       ← post-feature retrospectives
+.claude/
+  skills/
+    feature/               ← /feature skill: full development lifecycle
+    project/               ← /project skill: onboarding and MCP setup
+    cleanup/               ← /cleanup skill: housekeeping
+.mcp.example.json          ← MCP server config template (copy → .mcp.json, fill keys)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Quick start
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### New project
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Click **Use this template** on GitHub
+2. Clone your new repo and add your project code
+3. Fill in the `context/` files with your project details
+4. Open Claude Code and start with `/feature load`
 
-## Learn More
+### Existing project
 
-To learn more about Next.js, take a look at the following resources:
+1. Copy `CLAUDE.md`, `context/`, `.claude/`, `.mcp.example.json` into your project root
+2. Open Claude Code and run `/project onboard`
+3. Claude will auto-fill the context files from your codebase and update `.gitignore`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Skills (slash commands)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Command | What it does |
+|---------|-------------|
+| `/project onboard` | Scans the codebase, auto-generates context files, updates `.gitignore` |
+| `/project mcp` | Guides you through connecting MCP servers (Neon, GitHub, etc.) |
+| `/feature load` | Describe a feature → Claude writes `current-feature.md` |
+| `/feature start` | Creates the git branch and starts implementing |
+| `/feature explain` | Claude explains what was built and why |
+| `/feature review` | Code review against goals and coding standards |
+| `/feature test` | Writes and runs tests |
+| `/feature complete` | Commits, opens PR, logs lessons learned, resets the ticket |
+| `/cleanup context` | Resets `current-feature.md` |
+| `/cleanup branches` | Removes merged local git branches |
 
-## Deploy on Vercel
+## MCP servers
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+`.mcp.json` is gitignored — your API keys are never committed.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+cp .mcp.example.json .mcp.json
+# fill in your keys, then restart Claude Code
+```
+
+Run `/project mcp` for guided setup.
+
+## Recommended JS/TS tooling
+
+| Role | Tool |
+|------|------|
+| Linting | oxlint |
+| Unit / integration tests | vitest |
+| E2E tests | playwright |
+| Error monitoring + AI triage | Sentry + Seer |
+
+## Context engineering
+
+The `context/` folder is the core of this template. The more accurately these files describe your project, the better Claude performs. After each feature, `/feature complete` automatically appends a lesson to `lessons-learned.md` so quality improves over time.

@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# AI Pair Programming Template
+# .mcp.json contains real API keys — never commit it
+.mcp.json
